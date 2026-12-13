@@ -1,4 +1,4 @@
-name: Build MegaMan v0.5
+name: Build MegaMan v0.6
 
 on:
   push:
@@ -8,10 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: MegaMan-GitHub-Actions/MegaMan-v0.5-armor-preview
 
     steps:
       - name: Checkout repository
@@ -28,12 +24,26 @@ jobs:
         with:
           gradle-version: '8.8'
 
+      - name: Find project
+        id: project
+        run: |
+          FILE=$(find . -type f -name build.gradle | grep 'MegaMan-v0.6-partial/' | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "Nie znaleziono projektu v0.6"
+            find . -name build.gradle
+            exit 1
+          fi
+          DIR=$(dirname "$FILE")
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          echo "Project: $DIR"
+
       - name: Build mod
+        working-directory: ${{ steps.project.outputs.dir }}
         run: gradle build --no-daemon
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: MegaMan-v0.5-Forge-1.20.1
-          path: MegaMan-GitHub-Actions/MegaMan-v0.5-armor-preview/build/libs/*.jar
+          name: MegaMan-v0.6-Forge-1.20.1
+          path: ${{ steps.project.outputs.dir }}/build/libs/*.jar
           if-no-files-found: error
