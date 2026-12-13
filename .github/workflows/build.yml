@@ -1,3 +1,5 @@
+name: Build Mega Man Mod v0.3
+
 on: [push, workflow_dispatch]
 
 jobs:
@@ -13,8 +15,9 @@ jobs:
         with:
           gradle-version: '8.1.1'
       - name: Build
-        run: gradle -p MegaMan-GitHub-Actions build
+        run: gradle -p MegaMan-GitHub-Actions/MegaMan-v0.3-update build
       - uses: actions/upload-artifact@v4
         with:
-          name: MegaMan-Mod
-          path: MegaMan-GitHub-Actions/build/libs/*.jar
+          name: MegaMan-Mod-v0.3
+          path: MegaMan-GitHub-Actions/MegaMan-v0.3-update/build/libs/*.jar
+          if-no-files-found: error
