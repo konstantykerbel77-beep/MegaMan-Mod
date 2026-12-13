@@ -1,0 +1,77 @@
+{
+  "mega_buster": {
+    "sounds": [
+      "megaman:mega_buster"
+    ]
+  },
+  "rolling_cutter": {
+    "sounds": [
+      "megaman:rolling_cutter"
+    ]
+  },
+  "super_arm": {
+    "sounds": [
+      "megaman:super_arm"
+    ]
+  },
+  "ice_slasher": {
+    "sounds": [
+      "megaman:ice_slasher"
+    ]
+  },
+  "hyper_bomb": {
+    "sounds": [
+      "megaman:hyper_bomb"
+    ]
+  },
+  "fire_storm": {
+    "sounds": [
+      "megaman:fire_storm"
+    ]
+  },
+  "thunder_beam": {
+    "sounds": [
+      "megaman:thunder_beam"
+    ]
+  },
+  "charged_shot": {
+    "sounds": [
+      "megaman:charged_shot"
+    ]
+  },
+  "explosion": {
+    "sounds": [
+      "megaman:explosion"
+    ]
+  },
+  "fire_shield": {
+    "sounds": [
+      "megaman:fire_shield"
+    ]
+  },
+  "energy_fill": {
+    "sounds": [
+      "megaman:energy_fill"
+    ]
+  },
+  "enemy_damage": {
+    "sounds": [
+      "megaman:enemy_damage"
+    ]
+  },
+  "switch_power": {
+    "sounds": [
+      "megaman:switch_power"
+    ]
+  },
+  "unlock": {
+    "sounds": [
+      "megaman:unlock"
+    ]
+  },
+  "charge": {
+    "sounds": [
+      "megaman:charge"
+    ]
+  }
+}
