@@ -1,1 +1,0 @@
-v0.3: six user-provided skins; Guts Man/Bomb Man assignment inferred from appearance. Armor uses vanilla geometry, original blue textures and lapis block recipes. Other bosses and Buster inherited from v0.2. Not compiled or tested. Skin redistribution permissions not verified. Upload contents into MegaMan-GitHub-Actions folder, not a new subfolder.
