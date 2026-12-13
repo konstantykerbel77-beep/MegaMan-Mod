@@ -1,0 +1,3 @@
+package pl.megaman;
+import net.minecraft.world.*;import net.minecraft.world.item.*;import net.minecraft.world.entity.player.Player;import net.minecraft.world.level.Level;
+public class Energy extends Item {final int amount; public Energy(int n){super(new Item.Properties());amount=n;} @Override public InteractionResultHolder<ItemStack> use(Level l,Player p,InteractionHand h){var s=p.getItemInHand(h);if(!l.isClientSide){int k=Powers.selected(p);if(k==0||Powers.energy(p,k)>=28)return InteractionResultHolder.fail(s);Powers.data(p).putInt("mm_energy_"+k,Math.min(28,Powers.energy(p,k)+amount));if(!p.getAbilities().instabuild)s.shrink(1);MegaSounds.play(p,"energy_fill");Powers.show(p);}return InteractionResultHolder.sidedSuccess(s,l.isClientSide);}}
