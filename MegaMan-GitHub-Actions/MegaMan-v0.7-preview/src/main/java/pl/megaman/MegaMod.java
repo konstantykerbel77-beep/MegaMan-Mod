@@ -18,6 +18,7 @@ import java.util.*;
  public static final String[] WEAPONS={"mega_buster","rolling_cutter","super_arm","ice_slasher","hyper_bomb","fire_storm","thunder_beam"};
  public static final RegistryObject<Item> SMALL=ITEMS.register("small_weapon_energy",()->new Energy(4));
  public static final RegistryObject<Item> LARGE=ITEMS.register("large_weapon_energy",()->new Energy(10));
+ public static final RegistryObject<EntityType<PowerShot>> PROJECTILE=ENTITIES.register("power_shot",()->EntityType.Builder.<PowerShot>of(PowerShot::new,MobCategory.MISC).sized(0.35f,0.35f).clientTrackingRange(8).updateInterval(1).build(ID+":power_shot"));
  public static final List<RegistryObject<Item>> SHOTS=new ArrayList<>();
  public static final List<RegistryObject<Item>> GUNS=new ArrayList<>(), EGGS=new ArrayList<>();
  public static final List<RegistryObject<EntityType<Robot>>> ROBOTS=new ArrayList<>();

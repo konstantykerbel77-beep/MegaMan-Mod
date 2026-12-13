@@ -1,19 +1,19 @@
 {
   "textures": {
-    "body": "megaman:item/shot_fire_storm",
-    "particle": "megaman:item/shot_fire_storm"
+    "body": "megaman:item/shot_rolling_cutter",
+    "particle": "megaman:item/shot_rolling_cutter"
   },
   "elements": [
     {
       "from": [
-        4,
         2,
-        4
+        7,
+        6
       ],
       "to": [
-        12,
-        11,
-        12
+        14,
+        9,
+        10
       ],
       "faces": {
         "north": {
@@ -38,13 +38,45 @@
     },
     {
       "from": [
-        6,
-        11,
+        2,
+        9,
         6
       ],
       "to": [
-        10,
-        16,
+        5,
+        13,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        },
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        3,
+        6
+      ],
+      "to": [
+        14,
+        7,
         10
       ],
       "faces": {

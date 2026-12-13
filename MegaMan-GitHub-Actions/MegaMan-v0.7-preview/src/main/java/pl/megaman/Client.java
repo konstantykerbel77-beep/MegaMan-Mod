@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
  static int current;
  static void cube(PartDefinition p,String n,int u,int v,float x,float y,float z,float w,float h,float d){p.addOrReplaceChild(n,CubeListBuilder.create().texOffs(current<6?64:u,current<6?(v==16?64:0):v).addBox(x,y,z,w,h,d),PartPose.ZERO);}
  static LayerDefinition model(int k){current=k;var mesh=HumanoidModel.createMesh(CubeDeformation.NONE,0);var r=mesh.getRoot();var h=r.getChild("head");var b=r.getChild("body");var l=r.getChild("left_arm");var a=r.getChild("right_arm");
+ if(k<6)return LayerDefinition.create(mesh,128,128);
  switch(k){
  case 0 -> {cube(h,"blade1",0,0,-1,-15,-4,2,7,3);cube(h,"blade2",0,0,-1,-15,1,2,7,3);}
  case 1 -> {cube(b,"chest",16,16,-7,0,-4,14,10,8);cube(l,"fist",40,16,-2,4,-3,7,7,7);cube(a,"fist",40,16,-5,4,-3,7,7,7);}
@@ -27,5 +28,5 @@ import net.minecraft.resources.ResourceLocation;
  case 9 -> {cube(b,"machine",16,16,-10,0,-6,20,10,12);cube(l,"engine",40,16,-2,0,-4,7,10,8);cube(a,"engine",40,16,-5,0,-4,7,10,8);}
  }return LayerDefinition.create(mesh,k<6?128:64,k<6?128:64);}
  @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){for(int i=0;i<10;i++){final int k=i;e.registerLayerDefinition(layer(k),()->model(k));}}
- @SubscribeEvent public static void render(EntityRenderersEvent.RegisterRenderers e){for(int i=0;i<10;i++){final int k=i;e.registerEntityRenderer(MegaMod.ROBOTS.get(i).get(),c->new MobRenderer<Robot,HumanoidModel<Robot>>(c,new HumanoidModel<>(c.bakeLayer(layer(k))),0.5f){public ResourceLocation getTextureLocation(Robot x){return new ResourceLocation("megaman","textures/entity/"+MegaMod.NAMES[k]+".png");} protected void scale(Robot x,com.mojang.blaze3d.vertex.PoseStack s,float f){if(k==6)s.scale(1.45f,1.45f,1.45f);}});}}
+ @SubscribeEvent public static void render(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MegaMod.PROJECTILE.get(),c->new net.minecraft.client.renderer.entity.ThrownItemRenderer<PowerShot>(c,1.0f,true));for(int i=0;i<10;i++){final int k=i;e.registerEntityRenderer(MegaMod.ROBOTS.get(i).get(),c->new MobRenderer<Robot,HumanoidModel<Robot>>(c,new HumanoidModel<>(c.bakeLayer(layer(k))),0.5f){public ResourceLocation getTextureLocation(Robot x){return new ResourceLocation("megaman","textures/entity/"+MegaMod.NAMES[k]+".png");} protected void scale(Robot x,com.mojang.blaze3d.vertex.PoseStack s,float f){if(k==6)s.scale(1.45f,1.45f,1.45f);}});}}
 }

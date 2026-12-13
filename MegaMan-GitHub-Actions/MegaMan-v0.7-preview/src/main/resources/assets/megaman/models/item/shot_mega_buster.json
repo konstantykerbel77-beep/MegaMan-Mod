@@ -1,19 +1,19 @@
 {
   "textures": {
-    "body": "megaman:item/shot_hyper_bomb",
-    "particle": "megaman:item/shot_hyper_bomb"
+    "body": "megaman:item/shot_mega_buster",
+    "particle": "megaman:item/shot_mega_buster"
   },
   "elements": [
     {
       "from": [
-        3,
-        3,
-        3
+        5,
+        5,
+        5
       ],
       "to": [
-        13,
-        13,
-        13
+        11,
+        11,
+        11
       ],
       "faces": {
         "north": {
@@ -39,12 +39,12 @@
     {
       "from": [
         6,
-        13,
+        4,
         6
       ],
       "to": [
         10,
-        16,
+        12,
         10
       ],
       "faces": {

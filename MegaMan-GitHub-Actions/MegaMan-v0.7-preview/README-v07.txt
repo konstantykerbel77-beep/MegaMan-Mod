@@ -1,0 +1,1 @@
+Preview: humanoid overlays removed; dedicated projectile entity with item-model renderer; revised charge timing and basic boss volleys. Existing audio retained. Not compiled or game tested. Full boss patterns, arm replacement, armor redesign and missing licensed audio remain pending.
