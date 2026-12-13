@@ -1,23 +1,39 @@
-name: Build Mega Man Mod v0.4
+name: Build MegaMan v0.5
 
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: MegaMan-GitHub-Actions/MegaMan-v0.5-armor-preview
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.1.1'
-      - name: Build
-        run: gradle -p MegaMan-GitHub-Actions/MegaMan-v0.4-update build
-      - uses: actions/upload-artifact@v4
+          gradle-version: '8.8'
+
+      - name: Build mod
+        run: gradle build --no-daemon
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
         with:
-          name: MegaMan-Mod-v0.4
-          path: MegaMan-GitHub-Actions/MegaMan-v0.4-update/build/libs/*.jar
+          name: MegaMan-v0.5-Forge-1.20.1
+          path: MegaMan-GitHub-Actions/MegaMan-v0.5-armor-preview/build/libs/*.jar
           if-no-files-found: error
