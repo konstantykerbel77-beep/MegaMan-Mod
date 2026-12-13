@@ -1,4 +1,4 @@
-name: Build MegaMan v0.6
+name: Build MegaMan v0.7
 
 on:
   push:
@@ -27,15 +27,14 @@ jobs:
       - name: Find project
         id: project
         run: |
-          FILE=$(find . -type f -name build.gradle | grep 'MegaMan-v0.6-partial/' | head -n 1)
+          FILE=$(find . -type f -name build.gradle | grep 'MegaMan-v0.7-preview/' | head -n 1)
           if [ -z "$FILE" ]; then
-            echo "Nie znaleziono projektu v0.6"
+            echo "Nie znaleziono projektu v0.7"
             find . -name build.gradle
             exit 1
           fi
           DIR=$(dirname "$FILE")
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
-          echo "Project: $DIR"
 
       - name: Build mod
         working-directory: ${{ steps.project.outputs.dir }}
@@ -44,6 +43,6 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: MegaMan-v0.6-Forge-1.20.1
+          name: MegaMan-v0.7-Forge-1.20.1
           path: ${{ steps.project.outputs.dir }}/build/libs/*.jar
           if-no-files-found: error
