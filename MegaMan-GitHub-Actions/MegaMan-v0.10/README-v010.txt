@@ -1,0 +1,1 @@
+v0.10 preview: weakness table, rounded stepped projectile models, returning cutter (unless collision), attack poses, fire shield sound trigger. Existing armor and boss geometry retained. Audio import: python import_audio.py PATH_TO_AUTHORIZED_WAV_FILES. Build workflow must be placed at repository root. Not compiled or game tested.
