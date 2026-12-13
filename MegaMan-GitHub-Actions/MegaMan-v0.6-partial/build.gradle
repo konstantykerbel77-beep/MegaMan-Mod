@@ -1,5 +1,5 @@
 plugins { id 'net.minecraftforge.gradle' version '[6.0,6.2)' }
-version = '0.5.0-preview'
+version = '0.6.0-preview'
 group = 'pl.megaman'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft { mappings channel: 'official', version: '1.20.1' }
