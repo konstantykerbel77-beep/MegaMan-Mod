@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "item": "megaman:mega_helmet"
+  }
+}

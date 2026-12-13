@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": [" A ", "ABA", " A "], "key": {"A": {"item": "megaman:small_weapon_energy"}, "B": {"item": "minecraft:gold_ingot"}}, "result": {"item": "megaman:large_weapon_energy"}}
