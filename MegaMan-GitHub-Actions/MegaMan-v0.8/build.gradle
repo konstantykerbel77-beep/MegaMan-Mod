@@ -1,8 +1,0 @@
-plugins { id 'net.minecraftforge.gradle' version '[6.0,6.2)' }
-version = '0.8.0'
-group = 'pl.megaman'
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-minecraft { mappings channel: 'official', version: '1.20.1' }
-repositories { mavenCentral() }
-dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.3.0' }
-jar.finalizedBy('reobfJar')

@@ -1,0 +1,1 @@
+0.9 preview: armor UV and palettes, distinct charged projectile, charge start event, robot movement and attack spread, sound aliases. Java build not tested. Existing audio retained; use import_audio.py with authorized WAV files for original recordings. Custom armor geometry and full boss animations remain unfinished.
