@@ -1,1 +1,0 @@
-Prototype v0.4.0. Shift + right click with Mega Buster cycles unlocked powers. Defeat a Robot Master to unlock its power. Right click energy capsule to refill selected power. Projectile sprites are custom but still use vanilla Snowball entity internally. No new boss geometry, armor color sync, GUI, or projectile spin implemented. Build and runtime untested.
